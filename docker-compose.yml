@@ -1,0 +1,13 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - LLM_MODE=mock
+      - DATABASE_URL=sqlite:///./billing_support.db
+      - CHROMA_PERSIST_DIR=./chroma_db
+    volumes:
+      - ./backend/reports:/app/backend/reports

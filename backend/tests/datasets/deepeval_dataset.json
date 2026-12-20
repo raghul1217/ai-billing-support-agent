@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "DE-001",
+    "customer_id": "CUST-1001",
+    "input": "What is my current subscription plan?",
+    "expected_output": "Your current subscription plan is Growth Pro at $199.00/month, which includes 50,000 API calls per month with an overage rate of $0.0050 per additional call.",
+    "retrieval_context": [
+      "Customer CUST-1001 ([DEMO] Acme Cloud Solutions) is subscribed to Growth Pro ($199.00/mo), 50,000 included API calls, $0.0050/extra call, status active.",
+      "Growth Pro: $199.00/month, includes 50,000 API calls per month. Additional API calls are billed at $0.0050 per call."
+    ]
+  },
+  {
+    "case_id": "DE-002",
+    "customer_id": "CUST-1001",
+    "input": "Why is my invoice higher this month?",
+    "expected_output": "Your latest invoice INV-4001 totals $261.00 because it includes the $199.00 monthly subscription charge plus $62.00 in usage overage for 12,400 API calls above your 50,000 included allowance.",
+    "retrieval_context": [
+      "Invoice INV-4001: subscription_charge=$199.00, usage_charge=$62.00, total_amount=$261.00, payment_status=paid.",
+      "Usage: total=62,400 API calls, included=50,000, overage=12,400 calls."
+    ]
+  },
+  {
+    "case_id": "DE-003",
+    "customer_id": "CUST-1003",
+    "input": "Is my latest invoice paid?",
+    "expected_output": "No, your latest invoice INV-4003 for $134.00 currently has a payment status of unpaid.",
+    "retrieval_context": [
+      "Invoice INV-4003 for CUST-1003: total_amount=$134.00, payment_status=unpaid."
+    ]
+  },
+  {
+    "case_id": "DE-004",
+    "customer_id": "CUST-1001",
+    "input": "What happens when my subscription expires?",
+    "expected_output": "When a subscription reaches its end_date without renewal, its status transitions to expired, metered API calls cannot be processed, and API access is suspended until renewed.",
+    "retrieval_context": [
+      "When a subscription reaches its end_date without renewal, its status transitions to expired. Expired subscriptions cannot process new metered API calls, and access to API endpoints is suspended until the subscription is renewed."
+    ]
+  }
+]

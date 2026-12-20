@@ -1,0 +1,25 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+markers = [
+    "functional: Functional billing and API tests",
+    "ai_accuracy: AI response accuracy tests",
+    "hallucination: Hallucination prevention tests",
+    "prompt_injection: Prompt injection security tests",
+    "data_isolation: Customer data isolation and authorization tests",
+    "rag: RAG document retrieval tests",
+    "api_failure: API failure and edge case tests",
+    "regression: Regression tests",
+    "performance: Performance and concurrency tests",
+    "deepeval: DeepEval LLM evaluation tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
